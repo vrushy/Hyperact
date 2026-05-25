@@ -1,0 +1,12 @@
+:root {
+  --color-accent: #B5E550;
+  --color-dark-bg: #111111;
+  --color-text-primary: #0D0D0D;
+  --color-text-muted: #888888;
+  --radius-card: 0px;
+  --radius-badge: 0px;
+  --font-heading: 'Space Grotesk', sans-serif;
+  --font-subheading: 'Helvetica Neue', 'Helvetica', 'Arial', sans-serif;
+  --font-body: 'Helvetica Neue', 'Helvetica', 'Arial', sans-serif;
+  --spacing-section: 130px;
+}

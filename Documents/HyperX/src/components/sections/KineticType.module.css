@@ -1,0 +1,187 @@
+.kineticSection {
+  background-color: #ffffff;
+  padding: var(--spacing-section) 0;
+  display: flex;
+  align-items: center;
+}
+
+.container {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.left {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.textRow {
+  line-height: 0.95;
+  display: flex;
+  padding: 4px 0;
+  transition: padding 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.textRow:not(:last-child) {
+  border-bottom: 1px solid #e8e8ed; /* Divider lines under WE, CRAFT, and HELP */
+}
+
+.activeRow {
+  padding: 36px 0; /* Expanded vertical space to clear 1.5x text scale */
+}
+
+.word {
+  display: inline-block;
+  font-family: var(--font-heading);
+  font-weight: 400; /* Regular Space Grotesk by default */
+  letter-spacing: -0.05em;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+              color 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+              opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+              font-weight 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+  transform-origin: left center;
+}
+
+/* Hover context effects: default unactive word styling */
+.hasHovered .word {
+  font-weight: 400; /* Regular */
+  color: #e5e5e7; /* Gray */
+  opacity: 0.35; /* Dimmed */
+  transform: scale(0.95);
+}
+
+/* Active (hovered or last active) word styling */
+.hasHovered .activeWord {
+  font-weight: 700; /* Bold */
+  color: var(--color-text-primary) !important; /* Dark */
+  opacity: 1 !important; /* Fully visible */
+  transform: scale(1.5); /* Expanded to be 1.5x larger */
+}
+
+.we {
+  font-size: 100px;
+}
+
+.craft {
+  font-size: 130px;
+}
+
+.help {
+  font-size: 100px;
+  margin-left: 20px;
+}
+
+.act {
+  font-size: 100px;
+}
+
+.right {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+.visualWrapper {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  max-width: 400px;
+  position: relative;
+  background-color: #f5f5f7;
+  overflow: hidden;
+  border-radius: var(--radius-card, 0px);
+  border: none; /* Removed the border */
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
+}
+
+.visualTrack {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 400%; /* Height is 4 times the wrapper for 4 vertical slots */
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+.visualImageWrapper {
+  width: 100%;
+  height: 25%; /* Takes exactly 100% of visualWrapper height */
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.3;
+  transform: scale(0.9) translateZ(0); /* GPU accelerated scale down */
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+.visualImageWrapper.activeImage {
+  opacity: 1;
+  transform: scale(1) translateZ(0); /* GPU accelerated scale up */
+}
+
+.visualImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+.defaultCard {
+  background: linear-gradient(135deg, #ff6b3d 0%, #ffc045 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 20px 40px rgba(255, 107, 61, 0.2);
+}
+
+.asteriskIcon {
+  width: 50%;
+  height: 50%;
+  animation: rotateClockwise 20s linear infinite;
+}
+
+@keyframes rotateClockwise {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 992px) {
+  .container {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+  .left {
+    align-items: flex-start; /* Left-align the words container on mobile/tablet */
+  }
+  .textRow {
+    justify-content: flex-start; /* Left-align text rows on mobile/tablet */
+  }
+  .we { font-size: 80px; }
+  .craft { font-size: 100px; }
+  .help { font-size: 80px; margin-left: 0; }
+  .act { font-size: 80px; }
+}
+
+@media (max-width: 768px) {
+  .we { font-size: 60px; }
+  .craft { font-size: 76px; }
+  .help { font-size: 60px; }
+  .act { font-size: 60px; }
+  .gradientCard, .visualWrapper {
+    max-width: 320px;
+  }
+}

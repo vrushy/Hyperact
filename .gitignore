@@ -1,0 +1,7 @@
+# Ignore everything at repository root
+*
+# Allow .gitignore itself
+!/.gitignore
+# Allow HyperX project directory and its contents
+!/Documents/HyperX/
+!/Documents/HyperX/**

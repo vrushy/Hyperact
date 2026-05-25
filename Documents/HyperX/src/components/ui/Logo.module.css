@@ -1,0 +1,16 @@
+.logoContainer {
+  display: inline-flex;
+  align-items: center;
+}
+
+.logoImg {
+  height: 56px !important;
+  width: auto !important;
+  object-fit: contain;
+  display: block;
+  transition: filter 0.3s ease;
+}
+
+.light {
+  filter: brightness(0) invert(1);
+}
